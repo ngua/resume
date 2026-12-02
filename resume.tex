@@ -40,9 +40,9 @@ Senior contributor on a small, high-autonomy team building an industrial automat
 
 \begin{itemize}
     \item Sole owner of the platform's AI/LLM integration. Architected and built Inferno ML, the production layer that lets users invoke TorchScript models and AWS Bedrock LLMs directly from the company's SCADA scripting language (Inferno), and the foundation of PAKScada's new Plunger AI product.
-    \item Designed its hybrid Rust/Haskell orchestration system: a model abstraction spanning language types, database persistence, and runtime dispatch; EC2 lifecycle management; permissions enforcement; and secure inter-service communication.
-    \item Designed a strict isolation and permissions model that keeps secrets off execution nodes, routing all LLM calls through a dedicated Rust service wrapping AWS Bedrock (model configuration, request abstraction, prompt caching), built for high-volume, per-well workloads; currently adding a radix-trie input cache.
-    \item Built GPU-aware execution infrastructure for TorchScript inference via libtorch (Hasktorch bindings) on numerically intensive time-series workloads, running on reproducible, self-contained NixOS EC2 images deployed and managed by the orchestrator.
+    \item Designed its hybrid Rust/Haskell orchestration system: a model abstraction spanning language types, database persistence (PostgreSQL), and runtime dispatch; EC2 lifecycle management; permissions enforcement; and secure inter-service communication.
+    \item Designed a strict isolation and permissions model that keeps secrets off execution nodes, routing all LLM calls through a dedicated Rust service wrapping AWS Bedrock (model configuration, request abstraction, prompt caching), built for high-volume, per-well workloads with radix-trie input cache. 
+    \item Built GPU-aware execution infrastructure for TorchScript inference via \texttt{libtorch} (Hasktorch bindings) on numerically intensive time-series workloads, running on reproducible, self-contained NixOS EC2 images deployed and managed by the orchestrator.
     \item Redesigned and reimplemented the package installation system for Linux edge devices in low-connectivity environments, including resumable downloads over libcurl that resolved long-standing failures on devices behind extremely slow cellular links.
     \item Core contributor to concurrency-critical infrastructure coordinating updates across thousands of remote devices over unreliable networks.
     \item Rewrote and modernized the company's Nix infrastructure, migrating to flakes and enforcing reproducible builds across development and deployment environments.
@@ -85,19 +85,28 @@ Antique Buyer's Club \hfill May 2017 -- Apr 2018
 
 \section*{Selected Technical Projects}
 
-\textbf{RUMPS (Rust, Experimental Personal Project)}
+\href{https://github.com/ngua/rumps}{\textbf{RUMPS (Rust, Personal Project)}}
 
 \begin{itemize}
-    \item Rust reimagining of MUMPS, the hierarchical database and programming language.
-    \item Designing the storage engine, a DB-native concurrency model, and hierarchical data modeling faithful to classic MUMPS semantics.
-    \item Exposes both a Rust API and an interpreter (in development) that adds modern language features, including Hindley--Milner type inference.
+    \item ACID-compliant reimagining of the MUMPS hierarchical database in Rust, exposed through an async Rust API.
+    \item Designed and built the storage engine from scratch: B-tree storage, write-ahead logging, transactions, configurable durability modes, and MUMPS-style key collation.
+    \item Built a terminal UI for exploring the B-tree's structure.
+    \item Developing an interpreter for a statically typed, ML-style query language with Hindley--Milner type inference.
 \end{itemize}
 
 \section*{Technical Skills}
 
 \textbf{Programming Languages:} Rust, Haskell, Nix, PureScript, Python, TypeScript, Bash
 
-\textbf{Rust Ecosystem:} Tokio (and ecosystem), Axum, Serde, Itertools, AWS SDK for Rust
+\textbf{Rust Ecosystem:}
+\textit{Async \& web:} \texttt{tokio}, \texttt{tokio-util}, \texttt{futures}, \texttt{axum}, \texttt{tower}, \texttt{tower-http}, \texttt{hyper}, \texttt{reqwest}; \\
+\textit{Serialization:} \texttt{serde}, \texttt{serde\_json}, \texttt{toml}, \texttt{bincode}; \\
+\textit{Errors \& observability:} \texttt{thiserror}, \texttt{anyhow}, \texttt{tracing}, \texttt{tracing-subscriber}; \\
+\textit{Concurrency \& memory:} \texttt{dashmap}, \texttt{parking\_lot}, \texttt{crossbeam}, \texttt{rayon}, \texttt{bytes}; \\
+\textit{Data \& cloud:} \texttt{sqlx}, \texttt{aws-sdk-*}, \texttt{aws-config}, \texttt{chrono}, \texttt{uuid}; \\
+\textit{CLI, TUI, \& GUI:} \texttt{clap}, \texttt{ratatui}, \texttt{crossterm}, \texttt{egui}; \\
+\textit{Testing \& benchmarking:} \texttt{criterion}, \texttt{proptest}; \\
+\textit{Utilities:} \texttt{itertools}, \texttt{derive\_more}
 
 \textbf{Systems \& Architecture:} Distributed systems design, safe concurrency, async services, multi-service orchestration, isolation and permission models, edge device deployment
 
